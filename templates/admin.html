@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Tropa do Cia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#7c3aed',
+                        darkBg: '#09090b',
+                        cardBg: '#121215',
+                        borderBg: '#27272a'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-darkBg text-white p-4 md:p-8 font-sans">
+
+    <div class="max-w-6xl mx-auto space-y-8">
+        
+        <!-- CABEÇALHO -->
+        <div class="flex justify-between items-center border-b border-borderBg pb-4">
+            <div>
+                <h1 class="text-2xl font-black uppercase text-brand">PAINEL DE GESTÃO SUPREMO</h1>
+                <p class="text-xs text-gray-400">Gere conteúdos, estatísticas, utilizadores e finanças da Tropa do C.I.A.</p>
+            </div>
+            <a href="/" class="bg-neutral-800 hover:bg-neutral-700 font-bold text-xs px-4 py-2 rounded-lg border border-borderBg">← Voltar ao Site</a>
+        </div>
+
+        <!-- DASHBOARD DE ESTATÍSTICAS RÁPIDAS -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl">
+                <span class="text-xs text-gray-400 font-semibold uppercase">Utilizadores Registados</span>
+                <p class="text-2xl font-bold text-emerald-400 mt-1">{{ total_users }}</p>
+            </div>
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl">
+                <span class="text-xs text-gray-400 font-semibold uppercase">Total Faturado em Merch</span>
+                <p class="text-2xl font-bold text-amber-400 mt-1">{{ total_faturamento }} Kz</p>
+            </div>
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl">
+                <span class="text-xs text-gray-400 font-semibold uppercase">Vendas Realizadas</span>
+                <p class="text-2xl font-bold text-brand mt-1">{{ total_vendas }}</p>
+            </div>
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl">
+                <span class="text-xs text-gray-400 font-semibold uppercase">Músicas no Catálogo</span>
+                <p class="text-2xl font-bold text-blue-400 mt-1">{{ total_musicas }}</p>
+            </div>
+        </div>
+
+        <!-- TABELA: TODOS OS UTILIZADORES REGISTADOS -->
+        <div class="bg-cardBg border border-borderBg p-5 rounded-2xl space-y-3">
+            <h2 class="font-bold text-sm uppercase text-amber-400">👥 Utilizadores Registados na Plataforma</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs text-gray-300">
+                    <thead class="bg-neutral-900 uppercase text-gray-400 border-b border-borderBg">
+                        <tr>
+                            <th class="p-3">ID</th>
+                            <th class="p-3">Nome</th>
+                            <th class="p-3">E-mail</th>
+                            <th class="p-3">Código Ref</th>
+                            <th class="p-3">Saldo (Kz)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-borderBg">
+                        {% for u in utilizadores %}
+                        <tr>
+                            <td class="p-3 font-mono text-gray-500">#{{ u.id }}</td>
+                            <td class="p-3 font-semibold text-white">{{ u.nome }}</td>
+                            <td class="p-3 text-gray-400">{{ u.email }}</td>
+                            <td class="p-3 font-mono text-amber-400">{{ u.codigo_ref }}</td>
+                            <td class="p-3 font-bold text-emerald-400">{{ u.saldo_kz }} Kz</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TABELA: RANKING DE AFILIADOS -->
+        <div class="bg-cardBg border border-borderBg p-5 rounded-2xl space-y-3">
+            <h2 class="font-bold text-sm uppercase text-emerald-400">🏆 Ranking de Afiliados (Comissões Geradas)</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs text-gray-300">
+                    <thead class="bg-neutral-900 uppercase text-gray-400 border-b border-borderBg">
+                        <tr>
+                            <th class="p-3">Afiliado</th>
+                            <th class="p-3">E-mail</th>
+                            <th class="p-3">Ganhos em Comissões</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-borderBg">
+                        {% for a in top_afiliados %}
+                        <tr>
+                            <td class="p-3 font-bold text-white">{{ a.nome }}</td>
+                            <td class="p-3 text-gray-400">{{ a.email }}</td>
+                            <td class="p-3 font-bold text-emerald-400">{{ a.saldo_kz }} Kz</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PAINEL DE LEVANTAMENTOS / IBAN -->
+        <div class="bg-cardBg border border-amber-500/30 p-5 rounded-2xl space-y-3">
+            <h2 class="font-bold text-sm uppercase text-amber-400">💸 Pedidos de Saque de Afiliados (Kz)</h2>
+            {% if saques %}
+                <div class="space-y-2">
+                    {% for s in saques %}
+                    <div class="bg-neutral-900 border border-borderBg p-3 rounded-xl flex justify-between items-center text-xs">
+                        <div>
+                            <span class="font-bold text-white">{{ s.nome }}</span>
+                            <p class="text-emerald-400 font-black">{{ s.valor_kz }} Kz</p>
+                            <p class="text-gray-400 text-[10px]">IBAN: {{ s.iban }}</p>
+                        </div>
+                        <div>
+                            {% if s.estado == 'Pendente' %}
+                                <a href="/admin/aprovar_saque/{{ s.id }}" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-lg text-[10px] uppercase">Marcar como Pago</a>
+                            {% else %}
+                                <span class="bg-neutral-800 text-emerald-400 px-3 py-1 rounded text-[10px] font-bold uppercase">Pago</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-xs text-gray-500 italic">Sem pedidos de saque pendentes.</p>
+            {% endif %}
+        </div>
+
+        <!-- PAINEL DE ENCOMENDAS DE MERCH / LOGÍSTICA -->
+        <div class="bg-cardBg border border-brand/40 p-5 rounded-2xl space-y-3">
+            <h2 class="font-bold text-sm uppercase text-brand">📦 Encomendas e Vendas de Merch (Kz)</h2>
+            {% if vendas %}
+                <div class="space-y-2">
+                    {% for v in vendas %}
+                    <div class="bg-neutral-900 border border-borderBg p-3 rounded-xl flex flex-col md:flex-row justify-between md:items-center text-xs gap-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-white text-sm">{{ v.nome_cliente }}</span>
+                                <span class="bg-brand/20 text-brand px-2 py-0.5 rounded text-[10px] font-bold">#{{ v.id }}</span>
+                            </div>
+                            <p class="text-gray-300 font-medium">Produto: <span class="text-white font-bold">{{ v.produto_nome or 'Item Removido' }}</span></p>
+                            <p class="text-gray-400 text-[11px]">📍 Morada: {{ v.endereco }}</p>
+                        </div>
+                        <div class="flex items-center justify-between md:justify-end gap-4 border-t md:border-t-0 border-borderBg pt-2 md:pt-0">
+                            <div>
+                                <p class="text-emerald-400 font-black text-sm">{{ v.total_kz }} Kz</p>
+                                <a href="https://wa.me/{{ v.telefone }}" target="_blank" class="text-green-400 hover:underline text-[10px] block">
+                                    💬 Whats: {{ v.telefone }}
+                                </a>
+                            </div>
+                            <span class="bg-neutral-800 text-amber-400 border border-amber-500/20 px-3 py-1 rounded-lg text-[10px] font-bold uppercase">
+                                {{ v.estado }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-xs text-gray-500 italic">Nenhuma encomenda de merch efetuada até ao momento.</p>
+            {% endif %}
+        </div>
+
+        <!-- GESTÃO E REMOÇÃO DE CONTEÚDOS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- GERIR MÚSICAS -->
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl space-y-3">
+                <h2 class="font-bold text-sm uppercase text-blue-400">🎵 Músicas no Catálogo</h2>
+                <div class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                    {% for m in musicas %}
+                    <div class="bg-neutral-900 p-2.5 rounded-xl border border-borderBg flex justify-between items-center text-xs">
+                        <div class="truncate mr-2">
+                            <p class="font-bold text-white truncate">{{ m.titulo }} {% if m.is_vip %}<span class="text-amber-400">(VIP)</span>{% endif %}</p>
+                            <p class="text-gray-400 text-[10px]">{{ m.artista }} — <span class="text-amber-400 font-semibold">{{ m.likes }} Curtidas</span></p>
+                        </div>
+                        <a href="/admin/deletar_musica/{{ m.id }}" onclick="return confirm('Apagar esta música?')" class="bg-red-900/50 hover:bg-red-700 text-red-200 text-[10px] font-bold px-2.5 py-1 rounded border border-red-800 uppercase shrink-0">Apagar</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- GERIR BEATS -->
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl space-y-3">
+                <h2 class="font-bold text-sm uppercase text-purple-400">🎹 Beats no Catálogo</h2>
+                <div class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                    {% for b in beats %}
+                    <div class="bg-neutral-900 p-2.5 rounded-xl border border-borderBg flex justify-between items-center text-xs">
+                        <div class="truncate mr-2">
+                            <p class="font-bold text-white truncate">{{ b.titulo }}</p>
+                            <p class="text-emerald-400 text-[10px] font-bold">{{ b.preco }} Kz</p>
+                        </div>
+                        <a href="/admin/deletar_beat/{{ b.id }}" onclick="return confirm('Apagar este beat?')" class="bg-red-900/50 hover:bg-red-700 text-red-200 text-[10px] font-bold px-2.5 py-1 rounded border border-red-800 uppercase shrink-0">Apagar</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- GERIR MERCH -->
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl space-y-3">
+                <h2 class="font-bold text-sm uppercase text-emerald-400">🛒 Produtos da Loja</h2>
+                <div class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                    {% for p in produtos %}
+                    <div class="bg-neutral-900 p-2.5 rounded-xl border border-borderBg flex justify-between items-center text-xs">
+                        <div class="truncate mr-2">
+                            <p class="font-bold text-white truncate">{{ p.nome }}</p>
+                            <p class="text-brand text-[10px] font-bold">{{ p.preco }} Kz</p>
+                        </div>
+                        <a href="/admin/deletar_produto/{{ p.id }}" onclick="return confirm('Apagar este produto?')" class="bg-red-900/50 hover:bg-red-700 text-red-200 text-[10px] font-bold px-2.5 py-1 rounded border border-red-800 uppercase shrink-0">Apagar</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- GERIR SHOWS -->
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl space-y-3">
+                <h2 class="font-bold text-sm uppercase text-amber-400">📅 Shows e Eventos</h2>
+                <div class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                    {% for s in shows %}
+                    <div class="bg-neutral-900 p-2.5 rounded-xl border border-borderBg flex justify-between items-center text-xs">
+                        <div class="truncate mr-2">
+                            <p class="font-bold text-white truncate">{{ s.evento }}</p>
+                            <p class="text-gray-400 text-[10px]">{{ s.local }} — {{ s.data }}</p>
+                        </div>
+                        <a href="/admin/deletar_show/{{ s.id }}" onclick="return confirm('Apagar este show?')" class="bg-red-900/50 hover:bg-red-700 text-red-200 text-[10px] font-bold px-2.5 py-1 rounded border border-red-800 uppercase shrink-0">Apagar</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FORMULÁRIOS DE PUBLICAÇÃO -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- PUBLICAR MÚSICA -->
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl space-y-4">
+                <h2 class="font-bold text-sm uppercase text-brand">🎵 Publicar Música</h2>
+                <form action="/admin/add_musica" method="POST" enctype="multipart/form-data" class="space-y-3 text-xs">
+                    <input type="text" name="titulo" placeholder="Título da Música" required class="w-full bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none focus:border-brand">
+                    <input type="text" name="artista" placeholder="Nome do Artista" required class="w-full bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none focus:border-brand">
+                    <label class="flex items-center gap-2 cursor-pointer py-1">
+                        <input type="checkbox" name="is_vip" class="accent-amber-500 w-4 h-4">
+                        <span class="text-amber-400 font-bold">Marcar como Exclusivo Tropa Pass (VIP)</span>
+                    </label>
+                    <div>
+                        <label class="block text-gray-400 mb-1">Capa (Imagem):</label>
+                        <input type="file" name="capa" accept="image/*" required class="w-full text-gray-400">
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1">Ficheiro Áudio (MP3):</label>
+                        <input type="file" name="audio" accept="audio/*" required class="w-full text-gray-400">
+                    </div>
+                    <button type="submit" class="w-full bg-brand hover:bg-purple-700 text-white font-bold py-2.5 rounded-lg uppercase transition">Cadastrar Música</button>
+                </form>
+            </div>
+
+            <!-- PUBLICAR BEAT -->
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl space-y-4">
+                <h2 class="font-bold text-sm uppercase text-brand">🎹 Cadastrar Beat (Beatstore)</h2>
+                <form action="/admin/add_beat" method="POST" enctype="multipart/form-data" class="space-y-3 text-xs">
+                    <input type="text" name="titulo" placeholder="Nome do Beat" required class="w-full bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="number" name="bpm" placeholder="BPM (ex: 130)" required class="bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none">
+                        <input type="text" name="tom" placeholder="Tom (ex: C minor)" required class="bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none">
+                    </div>
+                    <input type="text" name="preco" placeholder="Preço em Kz (ex: 25.000)" required class="w-full bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none">
+                    <div>
+                        <label class="block text-gray-400 mb-1">Áudio de Demo (MP3):</label>
+                        <input type="file" name="audio" accept="audio/*" required class="w-full text-gray-400">
+                    </div>
+                    <button type="submit" class="w-full bg-brand hover:bg-purple-700 text-white font-bold py-2.5 rounded-lg uppercase transition">Publicar Beat</button>
+                </form>
+            </div>
+
+            <!-- AGENDA DE SHOWS -->
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl space-y-4">
+                <h2 class="font-bold text-sm uppercase text-brand">📅 Agendar Show / Evento</h2>
+                <form action="/admin/add_show" method="POST" class="space-y-3 text-xs">
+                    <input type="text" name="evento" placeholder="Nome do Evento / Fest" required class="w-full bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none">
+                    <input type="text" name="local" placeholder="Local / Cidade" required class="w-full bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none">
+                    <input type="text" name="data" placeholder="Data e Hora (ex: 25 de Outubro, 21h)" required class="w-full bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none">
+                    <button type="submit" class="w-full bg-brand hover:bg-purple-700 text-white font-bold py-2.5 rounded-lg uppercase transition">Adicionar à Agenda</button>
+                </form>
+            </div>
+
+            <!-- PUBLICAR MERCH -->
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl space-y-4">
+                <h2 class="font-bold text-sm uppercase text-brand">🛒 Adicionar Merch (Loja)</h2>
+                <form action="/admin/add_produto" method="POST" enctype="multipart/form-data" class="space-y-3 text-xs">
+                    <input type="text" name="nome" placeholder="Nome do Produto" required class="w-full bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none">
+                    <input type="text" name="preco" placeholder="Preço em Kz (ex: 15.000)" required class="w-full bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none">
+                    <div>
+                        <label class="block text-gray-400 mb-1">Foto do Produto:</label>
+                        <input type="file" name="imagem" accept="image/*" required class="w-full text-gray-400">
+                    </div>
+                    <button type="submit" class="w-full bg-brand hover:bg-purple-700 text-white font-bold py-2.5 rounded-lg uppercase transition">Cadastrar Produto</button>
+                </form>
+            </div>
+
+            <!-- PUBLICAR VÍDEO DO YOUTUBE -->
+            <div class="bg-cardBg border border-borderBg p-5 rounded-2xl space-y-4">
+                <h2 class="font-bold text-sm uppercase text-brand">🎬 Adicionar Vídeo do YouTube</h2>
+                <form action="/admin/add_video" method="POST" class="space-y-3 text-xs">
+                    <input type="text" name="titulo" placeholder="Título do Vídeo ou Tutorial" required class="w-full bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none">
+                    <input type="text" name="youtube_url" placeholder="Link do Vídeo do YouTube" required class="w-full bg-darkBg border border-borderBg p-2.5 rounded-lg outline-none">
+                    <button type="submit" class="w-full bg-brand hover:bg-purple-700 text-white font-bold py-2.5 rounded-lg uppercase transition">Cadastrar Vídeo</button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- GERIR COMENTÁRIOS -->
+        <div class="bg-cardBg border border-borderBg p-5 rounded-2xl space-y-3">
+            <h2 class="font-bold text-sm uppercase text-gray-400">💬 Moderar Comentários</h2>
+            <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                {% for c in comentarios %}
+                <div class="bg-neutral-900 p-3 rounded-xl border border-borderBg flex justify-between items-center text-xs">
+                    <div>
+                        <span class="font-bold text-amber-400">{{ c.usuario }}:</span>
+                        <span class="text-gray-300">{{ c.texto }}</span>
+                    </div>
+                    <a href="/admin/deletar_comentario/{{ c.id }}" class="text-red-400 hover:underline text-[10px] uppercase font-bold shrink-0">Apagar</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

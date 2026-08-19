@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil & Carteira - Tropa do C.I.A.</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: #1f2833;
+            --accent: #66fcf1;
+            --accent-hover: #45a29e;
+            --text-main: #ffffff;
+            --text-muted: #c5c6c7;
+            --danger: #ff4d4d;
+            --success: #2ecc71;
+            --warning: #f1c40f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding-bottom: 50px;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            background-color: #121212;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* CARTÃO DE PERFIL DO UTILIZADOR */
+        .user-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            object-fit: cover;
+        }
+
+        .user-info h2 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .user-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        /* CARTEIRA DIGITAL E SALDO */
+        .wallet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .wallet-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-left: 4px solid var(--accent);
+        }
+
+        .wallet-card h3 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .saldo-val {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        /* FORMULÁRIO DE SAQUE */
+        .saque-form label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+        }
+
+        .saque-form input {
+            width: 100%;
+            padding: 10px;
+            background: #0b0c10;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #fff;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .saque-form input:focus {
+            border-color: var(--accent);
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+        }
+
+        /* LINK DE AFILIADO / CONVITE */
+        .ref-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .ref-section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .ref-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .ref-input {
+            flex: 1;
+            padding: 10px;
+            background: #0b0c10;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.85rem;
+        }
+
+        .btn-copy {
+            width: auto;
+            padding: 10px 20px;
+            background: #333;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-copy:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* TABELAS DE HISTÓRICO */
+        .history-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .history-section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #2a3545;
+        }
+
+        th {
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .status-pendente {
+            color: var(--warning);
+            font-weight: bold;
+        }
+
+        .status-concluido {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* RESPONSIVIDADE TELEMÓVEL */
+        @media (max-width: 600px) {
+            .user-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .ref-box {
+                flex-direction: column;
+            }
+
+            .btn-copy {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <header>
+        <a href="{{ url_for('index') }}" class="logo">
+            <i class="fa-solid fa-compact-disc"></i> Tropa do C.I.A.
+        </a>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}"><i class="fa-solid fa-house"></i> Início</a>
+            <a href="{{ url_for('logout') }}" style="color: var(--danger);"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- CABEÇALHO DO PERFIL -->
+        <div class="user-card">
+            <img src="{{ user['foto'] if user['foto'] else 'https://via.placeholder.com/80' }}" alt="Foto de Perfil" class="user-avatar">
+            <div class="user-info">
+                <h2>{{ user['nome'] }}</h2>
+                <p><i class="fa-regular fa-envelope"></i> {{ user['email'] }}</p>
+                <span class="badge">{{ user['badge'] }}</span>
+            </div>
+        </div>
+
+        <!-- CARTEIRA DIGITAL E LEVANTAMENTOS -->
+        <div class="wallet-grid">
+            <!-- Saldo Disponível -->
+            <div class="wallet-card">
+                <h3><i class="fa-solid fa-wallet"></i> Saldo Acumulado</h3>
+                <div class="saldo-val">{{ "%.2f"|format(user['saldo_kz']) }} Kz</div>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">
+                    Comissões ganhas através das tuas vendas de merchandising com o link de afiliado (10% por venda).
+                </p>
+            </div>
+
+            <!-- Formulário de Pedido de Saque -->
+            <div class="wallet-card" style="border-left-color: var(--success);">
+                <h3><i class="fa-solid fa-money-bill-transfer"></i> Pedir Levantamento</h3>
+                <form action="{{ url_for('solicitar_saque') }}" method="POST" class="saque-form">
+                    <label>Valor a Sacar (Mínimo: 5.000 Kz)</label>
+                    <input type="number" name="valor" min="5000" step="500" placeholder="Ex: 5000" required>
+                    
+                    <label>O teu IBAN (Angola)</label>
+                    <input type="text" name="iban" placeholder="AO06 0000 0000 0000 0000 0" required>
+                    
+                    <button type="submit" class="btn">Solicitar Saque</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- LINK DE AFILIADO / PARTILHA -->
+        <div class="ref-section">
+            <h3><i class="fa-solid fa-share-nodes"></i> O teu Link de Afiliado</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+                Partilha este link com os teus amigos ou nas tuas redes sociais. Quando alguém entrar através dele e comprar um produto da Tropa do C.I.A., recebes 10% de comissão direta no teu saldo!
+            </p>
+            <div class="ref-box">
+                <input type="text" id="refLink" class="ref-input" value="{{ request.host_url }}?ref={{ user['codigo_ref'] }}" readonly>
+                <button onclick="copiarLink()" class="btn btn-copy"><i class="fa-regular fa-copy"></i> Copiar Link</button>
+            </div>
+        </div>
+
+        <!-- HISTÓRICO DE PEDIDOS DE SAQUE -->
+        <div class="history-section">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Histórico de Levantamentos</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Valor (Kz)</th>
+                            <th>IBAN</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if saques %}
+                            {% for saque in saques %}
+                            <tr>
+                                <td>{{ saque['data'] }}</td>
+                                <td>{{ "%.2f"|format(saque['valor_kz']) }} Kz</td>
+                                <td>{{ saque['iban'] }}</td>
+                                <td>
+                                    {% if saque['estado'] == 'Concluído' %}
+                                        <span class="status-concluido"><i class="fa-solid fa-check"></i> Concluído</span>
+                                    {% else %}
+                                        <span class="status-pendente"><i class="fa-solid fa-hourglass-half"></i> Pendente</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: var(--text-muted);">Nenhum pedido de saque efetuado.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- HISTÓRICO DE COMISSÕES / VENDAS COM O TEU LINK -->
+        <div class="history-section">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Vendas Geradas pelo teu Link</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Venda</th>
+                            <th>Valor da Compra</th>
+                            <th>Comissão (10%)</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if vendas %}
+                            {% for venda in vendas %}
+                            <tr>
+                                <td>#{{ venda['id'] }}</td>
+                                <td>{{ "%.2f"|format(venda['total_kz']) }} Kz</td>
+                                <td style="color: var(--accent); font-weight: bold;">+{{ "%.2f"|format(venda['total_kz'] * 0.10) }} Kz</td>
+                                <td><span class="status-concluido">Registado</span></td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: var(--text-muted);">Ainda não geraste vendas através do teu link de afiliado.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT PARA COPIAR O LINK DE AFILIADO -->
+    <script>
+        function copiarLink() {
+            var copyText = document.getElementById("refLink");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); /* Para dispositivos móveis */
+            navigator.clipboard.writeText(copyText.value);
+            alert("Link de Afiliado copiado para a área de transferência!");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Download - Tropa do C.I.A.</title>
+</head>
+<body class="bg-zinc-950 text-white flex flex-col items-center justify-center min-h-screen p-4 text-center font-sans">
+
+    <div class="bg-zinc-900 border border-zinc-800 p-8 rounded-2xl max-w-md w-full space-y-6 shadow-2xl">
+        <h2 class="text-xl font-bold uppercase text-amber-400 tracking-wider">🔥 Tropa do C.I.A.</h2>
+        <p class="text-xs text-gray-400">O teu ficheiro está a ser preparado. Aguarda 5 segundos...</p>
+
+        <!-- ESPAÇO PARA BANNER DE ANÚNCIO (ADSENSE / MONETAG) -->
+        <div class="bg-zinc-950 border border-dashed border-zinc-800 p-6 rounded-xl flex items-center justify-center min-h-[160px]">
+            <span class="text-[10px] text-gray-600 uppercase tracking-widest">[ Espaço de Anúncio Monetizado ]</span>
+        </div>
+
+        <!-- CONTADOR DE ESPERA -->
+        <div id="timer-box" class="text-sm font-semibold text-gray-300">
+            A libertar o download em <span id="countdown" class="text-amber-400 font-bold text-lg">5</span>s...
+        </div>
+
+        <!-- BOTÃO DE DOWNLOAD -->
+        <a id="download-btn" href="{{ url_for('download_file', filename=filename) }}" 
+           class="hidden block w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl uppercase text-xs transition shadow-lg tracking-wider">
+            ⚡ Descarregar MP3 Agora
+        </a>
+    </div>
+
+    <script>
+        let timeLeft = 5;
+        const countdownEl = document.getElementById('countdown');
+        const timerBox = document.getElementById('timer-box');
+        const downloadBtn = document.getElementById('download-btn');
+
+        const timer = setInterval(() => {
+            timeLeft--;
+            countdownEl.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                timerBox.classList.add('hidden');
+                downloadBtn.classList.remove('hidden');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
