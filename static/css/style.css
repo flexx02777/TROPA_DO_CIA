@@ -1,0 +1,61 @@
+/* ======================================================
+   TROPA DO CIA — UNIVERSO OFICIAL CSS
+   ====================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+
+:root {
+    --brand: #7c3aed;
+    --brand-hover: #6d28d9;
+    --dark-bg: #09090b;
+    --card-bg: #121215;
+    --card-hover: #18181b;
+    --border-bg: #27272a;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: #ffffff;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Tipografia Trap / Grafite */
+.font-trap {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 2px;
+}
+
+/* Brilhos e Efeitos Neon */
+.neon-purple {
+    text-shadow: 0 0 15px rgba(124, 58, 237, 0.6);
+}
+
+.neon-glow-box {
+    box-shadow: 0 0 25px rgba(124, 58, 237, 0.25);
+}
+
+/* Glassmorphism */
+.glass-panel {
+    background: rgba(18, 18, 21, 0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-bg);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-bg);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--brand);
+}
